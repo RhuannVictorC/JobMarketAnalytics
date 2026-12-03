@@ -1,0 +1,39 @@
+
+# Ambiente virtual
+venv/
+.venv/
+env/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testes e ferramentas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Dados extraídos e processados
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/

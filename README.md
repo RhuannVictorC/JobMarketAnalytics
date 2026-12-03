@@ -1,32 +1,37 @@
 # Job Market Analytics
-### Pipeline ETL e Dashboard de Análise do Mercado de Trabalho
+### Análise de Dados do Mercado de Trabalho Brasileiro com Python, SQL e Streamlit
 
-Projeto de Engenharia de Dados desenvolvido para coletar, transformar, armazenar e analisar informações sobre vagas de emprego no Brasil, utilizando um pipeline ETL e um dashboard interativo.
+Projeto de **Análise de Dados (Data Analytics)** do mercado de trabalho brasileiro, utilizando Python, Pandas, SQL, MySQL e Streamlit.
 
-O objetivo é transformar dados de oportunidades profissionais em informações estruturadas que permitam explorar características do mercado de trabalho, como distribuição de vagas, empresas contratantes, localização, modalidades de trabalho e informações salariais.
+A solução coleta, transforma e analisa dados de oportunidades profissionais, explorando indicadores relacionados à demanda por profissionais, empresas contratantes, localização geográfica, modalidades de trabalho e informações salariais.
 
-## Objetivo do projeto
+O objetivo é transformar dados brutos de vagas de emprego em informações estruturadas que permitam compreender características e tendências do mercado de trabalho.
 
-Desenvolver uma solução de dados que automatize as principais etapas de um processo ETL:
+## Objetivos do projeto
 
-- **Extract:** coleta de vagas por meio da API da Joonow.
-- **Transform:** limpeza, padronização, tratamento de valores ausentes e remoção de duplicidades utilizando Pandas.
-- **Load:** armazenamento e atualização dos registros em um banco de dados MySQL.
-- **Analytics:** consulta e visualização dos dados por meio de um dashboard interativo.
+- Explorar a distribuição de oportunidades profissionais no mercado brasileiro.
+- Identificar empresas com maior volume de vagas publicadas.
+- Analisar a distribuição geográfica das oportunidades.
+- Investigar modalidades de trabalho e níveis de senioridade.
+- Explorar informações salariais disponíveis.
+- Desenvolver indicadores e visualizações para facilitar a interpretação dos dados.
+- Construir um processo ETL para automatizar a coleta e preparação dos dados utilizados nas análises.
 
-## Arquitetura
+## Arquitetura da solução
+
+O projeto utiliza um pipeline ETL para preparar os dados que alimentam as análises e visualizações.
 
 ```text
 API Joonow
     |
     v
-Extração de dados
+Extração de dados (Python + Requests)
     |
     v
 Arquivos JSON (Raw)
     |
     v
-Transformação com Pandas
+Transformação e limpeza (Pandas)
     |
     v
 Arquivos CSV (Processed)
@@ -35,57 +40,71 @@ Arquivos CSV (Processed)
 Banco de dados MySQL
     |
     v
-Consultas SQL
+Consultas e análises SQL
     |
     v
-Dashboard Streamlit + Plotly
+Dashboard interativo (Streamlit + Plotly)
 ```
 
 ## Tecnologias utilizadas
 
 | Tecnologia | Aplicação |
 |---|---|
-| Python | Desenvolvimento do pipeline |
-| Requests | Consumo da API |
-| Pandas | Transformação e limpeza dos dados |
+| Python | Desenvolvimento da solução e análises |
+| Requests | Consumo da API de vagas |
+| Pandas | Limpeza, transformação e exploração dos dados |
+| SQL | Consultas e análises dos dados |
 | MySQL | Armazenamento dos registros |
-| SQLAlchemy | Integração Python com MySQL |
-| PyMySQL | Driver de conexão |
+| SQLAlchemy | Integração entre Python e MySQL |
+| PyMySQL | Driver de conexão com MySQL |
 | Streamlit | Desenvolvimento do dashboard |
 | Plotly | Visualizações interativas |
-| Git e GitHub | Versionamento do projeto |
+| Git e GitHub | Versionamento e documentação |
 
-## Funcionalidades implementadas
+## Análises e funcionalidades
 
-### Extração
+### Análise exploratória de dados
+
+- Distribuição de vagas por localização.
+- Identificação de empresas com maior número de oportunidades.
+- Análise das modalidades de trabalho.
+- Exploração dos níveis de senioridade.
+- Análise da disponibilidade de informações salariais.
+- Identificação de padrões e características das oportunidades profissionais.
+
+### Extração de dados
+
 - Consumo da API pública da Joonow.
 - Paginação utilizando cursores.
 - Controle do intervalo entre requisições.
 - Armazenamento dos dados brutos em JSON.
-- Suporte a consultas incrementais por período.
+- Suporte a consultas por período.
 
-### Transformação
-- Normalização dos dados com Pandas.
+### Transformação de dados
+
+- Normalização dos dados utilizando Pandas.
 - Tratamento de valores ausentes.
 - Padronização de informações textuais.
-- Conversão de campos de data.
+- Conversão e tratamento de campos de data.
 - Tratamento de informações salariais.
 - Remoção de registros duplicados utilizando o identificador da vaga.
 - Exportação dos dados tratados em CSV.
 
-### Carga
+### Armazenamento e integração
+
 - Integração com MySQL utilizando SQLAlchemy.
 - Inserção de registros em lotes.
 - Operação UPSERT para atualizar registros existentes e inserir novos.
 - Utilização de identificadores únicos para evitar duplicidades.
 
-### Dashboard
-- Visualização da quantidade de vagas.
-- Indicadores de empresas e estados.
+### Dashboard interativo
+
+- Indicadores da quantidade de vagas disponíveis.
+- Quantidade de empresas e estados representados.
 - Identificação de vagas com informações salariais.
 - Filtros para exploração dos dados.
-- Gráficos interativos.
-- Botões para executar o pipeline de atualização.
+- Gráficos interativos com Plotly.
+- Execução do pipeline de atualização diretamente pelo dashboard.
 
 ## Estrutura do projeto
 
@@ -97,13 +116,18 @@ JobMarketETLDashboard/
 │   └── processed/
 │
 ├── src/
+│   ├── __init__.py
+│   │
 │   ├── extraction/
+│   │   ├── __init__.py
 │   │   └── extract_jobs.py
 │   │
 │   ├── transformation/
+│   │   ├── __init__.py
 │   │   └── transform_jobs.py
 │   │
 │   └── database/
+│       ├── __init__.py
 │       ├── connection.py
 │       └── load_jobs.py
 │
@@ -112,9 +136,13 @@ JobMarketETLDashboard/
 │   └── database.py
 │
 ├── sql/
+│   ├── company_analysis.sql
+│   ├── exploratory_analysis.sql
+│   ├── location_analysis.sql
+│   └── salary_analysis.sql
+│
 ├── tests/
-├── config/
-├── logs/
+│   └── test_api_periods.py
 │
 ├── .gitignore
 ├── requirements.txt
@@ -126,11 +154,11 @@ JobMarketETLDashboard/
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/JobMarketETLDashboard.git
+git clone https://github.com/RhuannVictorC/JobMarketAnalytics.git
 ```
 
 ```bash
-cd JobMarketETLDashboard
+cd JobMarketAnalytics
 ```
 
 ### 2. Criar um ambiente virtual
@@ -167,7 +195,7 @@ Configure as variáveis de conexão no arquivo `.env`, conforme os parâmetros u
 
 ### 5. Executar o dashboard
 
-Na raiz do projeto:
+Na raiz do projeto, execute:
 
 ```bash
 python -m streamlit run dashboard/app.py
@@ -192,10 +220,7 @@ Os links originais das oportunidades são disponibilizados pela fonte de dados.
 - [ ] Aprimorar o sistema de logging e tratamento de erros.
 - [ ] Desenvolver testes automatizados para as etapas do ETL.
 - [ ] Implementar monitoramento da qualidade dos dados.
+- [ ] Expandir as análises exploratórias e indicadores de mercado.
 - [ ] Adicionar novas fontes de oportunidades profissionais.
 - [ ] Containerizar a aplicação utilizando Docker.
-- [ ] Melhorar a documentação e disponibilizar uma demonstração online.
-
-## Autor
-
-Projeto desenvolvido como parte de um portfólio de estudos em Engenharia de Dados, com foco em Python, SQL, processos ETL, modelagem de dados e visualização de informações.
+-
